@@ -1,6 +1,8 @@
 'use strict';
 
 const directions = document.querySelector('#directions');
+const courseChoice = document.querySelector('#course-choice');
+const course = document.querySelector('#course');
 const message = document.querySelector('#message');
 const copy = document.querySelector('#copy');
 const status = document.querySelector('#copy-status');
@@ -11,24 +13,28 @@ const templates = {
   undecided: message.value
 };
 
-function updateMessage(direction) {
-  message.value = templates[direction];
+function updateMessage() {
+  const direction = directions.querySelector('input:checked').value;
+  courseChoice.hidden = direction !== 'lashes';
+  message.value = direction === 'lashes' && course.value
+    ? `Здравствуйте! Интересует курс ${course.value} по наращиванию ресниц. Подскажите, пожалуйста, ближайшие даты и условия участия?`
+    : templates[direction];
   status.textContent = '';
 }
 
-updateMessage(directions.querySelector('input:checked').value);
-
-directions.addEventListener('change', (event) => {
-  updateMessage(event.target.value);
-});
+updateMessage();
+directions.addEventListener('change', updateMessage);
+course.addEventListener('change', updateMessage);
+window.addEventListener('pageshow', updateMessage);
 
 document.querySelectorAll('[data-direction]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
-    const direction = link.dataset.direction;
-    directions.querySelector(`input[value=${direction}]`).checked = true;
-    updateMessage(direction);
+    const direction = directions.querySelector(`input[value="${link.dataset.direction}"]`);
+    direction.checked = true;
+    if (link.dataset.course) course.value = link.dataset.course;
+    updateMessage();
   });
 });
 
@@ -39,7 +45,7 @@ copy.addEventListener('click', async () => {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(text);
-      if (message.value === text) status.textContent = 'Сообщение скопировано.';
+      if (message.value === text) status.textContent = 'Текст скопирован';
       return;
     } catch {
       // В некоторых браузерах Clipboard API недоступен для file://.
@@ -60,7 +66,7 @@ copy.addEventListener('click', async () => {
 
   if (copied) {
     copy.focus();
-    status.textContent = 'Сообщение скопировано.';
+    status.textContent = 'Текст скопирован';
   } else {
     status.textContent = 'Текст выделен. Нажмите Ctrl+C (⌘C на Mac) или выберите «Копировать» в меню.';
   }
@@ -73,4 +79,11 @@ message.addEventListener('keydown', (event) => {
   message.setSelectionRange(end, end);
   copy.focus();
   status.textContent = '';
+});
+
+document.querySelectorAll('.faq details').forEach((item) => {
+  const summary = item.querySelector('summary');
+  const syncExpanded = () => summary.setAttribute('aria-expanded', String(item.open));
+  syncExpanded();
+  item.addEventListener('toggle', syncExpanded);
 });

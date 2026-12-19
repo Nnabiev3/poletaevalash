@@ -3,129 +3,177 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#201c17">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2E3825">
   <title>PoletaevaLash — обучение бровям и ресницам</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main">К содержанию</a>
+  <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
-    <div class="wrap masthead">
-      <a class="wordmark" href="#top">PoletaevaLash</a>
-      <nav aria-label="Главная навигация"><a href="#courses">Курсы</a></nav>
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">PoletaevaLash</a>
+      <nav aria-label="Главная навигация">
+        <a href="#lashes">Ресницы</a>
+        <a href="#brows">Брови</a>
+        <a class="nav-request" href="#request">Запрос</a>
+      </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-photo" aria-hidden="true">
-        <img src="assets/beauty-hero.webp" alt="" fetchpriority="high">
+      <div class="hero-photo">
+        <img src="assets/hero-editorial.webp" width="1536" height="1024" alt="Крупный план карего глаза и ресниц в тёплом свете" fetchpriority="high">
       </div>
       <div class="wrap hero-content">
-        <h1 id="hero-title">Обучение<br> бровям и<br> <em>ресницам</em></h1>
-        <a class="button" href="#courses">Выбрать курс <span class="button-arrow" aria-hidden="true">↘</span></a>
-        <nav class="hero-links" aria-label="Направления обучения">
-          <a href="#brows">Брови <span aria-hidden="true">↓</span></a>
-          <a href="#lashes">Ресницы <span aria-hidden="true">↓</span></a>
-        </nav>
+        <h1 id="hero-title">Обучение бровям<br> <em>и ресницам</em></h1>
+        <a class="button button--primary" href="#courses">Выбрать курс <span class="button-icon" aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-wordmark" aria-hidden="true">PoletaevaLash</div>
+    </section>
+
+    <section class="intro section-space" aria-labelledby="intro-title">
+      <div class="wrap intro-grid">
+        <span class="intro-type" aria-hidden="true">Взгляд</span>
+        <div class="intro-copy">
+          <h2 id="intro-title">Два направления <em>обучения</em></h2>
+          <p>По наращиванию ресниц доступны три формата: START, PRO и EXPERT. Обучение длится от двух до трёх дней.</p>
+          <p>Для обучения бровистов программу, формат и даты можно уточнить по запросу.</p>
+        </div>
+        <figure class="photo intro-photo">
+          <img src="assets/intro-editorial.webp" width="1000" height="750" alt="Пинцеты и лента ресниц на каменной поверхности" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
-    <section class="wrap course-spread" id="courses" aria-labelledby="courses-title">
-      <h2 class="section-label" id="courses-title">Курсы</h2>
-      <div class="spread-grid">
-        <article class="spread-brows">
-          <h3>Брови</h3>
-          <p>Программа и даты по запросу.</p>
-          <a class="text-link" href="#brows">О курсе <span class="link-arrow" aria-hidden="true">↘</span></a>
-        </article>
-        <article class="spread-lashes">
-          <h3>Ресницы</h3>
-          <p>START, PRO и EXPERT</p>
-          <a class="text-link" href="#lashes">К форматам <span class="link-arrow" aria-hidden="true">↘</span></a>
-        </article>
-      </div>
-    </section>
+    <div id="courses" tabindex="-1">
+      <section class="lashes section-space" id="lashes" tabindex="-1" aria-labelledby="lashes-title">
+        <div class="wrap lashes-grid">
+          <div class="lashes-copy">
+            <p class="eyebrow">Курсы по ресницам</p>
+            <h2 id="lashes-title">Наращивание <em>ресниц</em></h2>
+            <ol class="course-list" role="list">
+              <li class="course">
+                <span class="course-number" aria-hidden="true">01</span>
+                <div>
+                  <div class="course-heading"><h3>START</h3><span>2 дня</span></div>
+                  <p>Постановка руки, 1,5D, методичка, расходники, модели и сертификат.</p>
+                  <a class="button button--outline" href="#request" data-direction="lashes" data-course="START" aria-label="Выбрать курс START">Выбрать курс <span aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+              <li class="course">
+                <span class="course-number" aria-hidden="true">02</span>
+                <div>
+                  <div class="course-heading"><h3>PRO</h3><span>3 дня</span></div>
+                  <p>Классический и разреженный мокрый эффекты, дополнительные видео, съёмка работ и месяц сопровождения.</p>
+                  <a class="button button--outline" href="#request" data-direction="lashes" data-course="PRO" aria-label="Выбрать курс PRO">Выбрать курс <span aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+              <li class="course">
+                <span class="course-number" aria-hidden="true">03</span>
+                <div>
+                  <div class="course-heading"><h3>EXPERT</h3><span>3 дня</span></div>
+                  <p>Повторная отработка через месяц, персональный разбор и приоритетная поддержка.</p>
+                  <a class="button button--outline" href="#request" data-direction="lashes" data-course="EXPERT" aria-label="Выбрать курс EXPERT">Выбрать курс <span aria-hidden="true">↗</span></a>
+                </div>
+              </li>
+            </ol>
+          </div>
+          <figure class="photo lashes-photo">
+            <img src="assets/lashes-editorial.webp" width="1000" height="1250" alt="Ресницы в профиль на фоне тёплого бокового света" loading="lazy" decoding="async">
+            <figcaption>Редакционный кадр</figcaption>
+          </figure>
+        </div>
+      </section>
 
-    <div class="photo-insert" aria-hidden="true">
-      <div class="photo-crop">
-        <img src="assets/beauty-hero.webp" alt="" loading="lazy" decoding="async">
-      </div>
+      <section class="brows section-space" id="brows" tabindex="-1" aria-labelledby="brows-title">
+        <div class="wrap brows-grid">
+          <div class="brows-copy">
+            <h2 id="brows-title"><em class="initial">К</em>урс<br> по бровям</h2>
+            <div class="brows-card">
+              <h3>Программа и даты по запросу</h3>
+              <p>В запросе можно уточнить длительность, формат занятий и стоимость.</p>
+              <a class="button button--outline" href="#request" data-direction="brows">Запросить программу <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <figure class="photo brows-photo">
+            <img src="assets/brows-editorial.webp" width="1000" height="1250" alt="Крупный план естественных бровей и глаз" loading="lazy" decoding="async">
+            <figcaption>Редакционный кадр</figcaption>
+          </figure>
+        </div>
+      </section>
     </div>
 
-    <section class="wrap brows-section" id="brows" aria-labelledby="brows-title">
-      <h2 class="display-title" id="brows-title">Курс<br> по бровям</h2>
-      <div class="brows-details">
-        <p>В запросе можно уточнить программу, длительность, формат и ближайшие даты курса.</p>
-        <a class="text-link" href="#request" data-direction="brows">Запросить программу <span class="link-arrow" aria-hidden="true">↘</span></a>
-      </div>
-    </section>
-
-    <section class="wrap lashes-section" id="lashes" aria-labelledby="lashes-title">
-      <h2 class="display-title" id="lashes-title">Курсы по ресницам</h2>
-      <div class="formats">
-        <article class="format" aria-labelledby="start-title">
-          <h3 id="start-title">START</h3>
-          <p class="duration">2 дня</p>
-          <ul>
-            <li>Постановка руки и 1,5D</li>
-            <li>Методичка, расходники и модели</li>
-            <li>Сертификат</li>
-          </ul>
-        </article>
-        <article class="format" aria-labelledby="pro-title">
-          <h3 id="pro-title">PRO</h3>
-          <p class="duration">3 дня</p>
-          <ul>
-            <li>Классический и разреженный мокрый эффекты</li>
-            <li>Дополнительные видео и съёмка работ</li>
-            <li>Месяц сопровождения</li>
-          </ul>
-        </article>
-        <article class="format" aria-labelledby="expert-title">
-          <h3 id="expert-title">EXPERT</h3>
-          <p class="duration">3 дня</p>
-          <ul>
-            <li>Повторная отработка через месяц</li>
-            <li>Персональный разбор</li>
-            <li>Приоритетная поддержка</li>
-          </ul>
-        </article>
-      </div>
-      <a class="text-link lashes-link" href="#request" data-direction="lashes">Уточнить формат <span class="link-arrow" aria-hidden="true">↘</span></a>
-    </section>
-
-    <section class="request" id="request" aria-labelledby="request-title">
+    <section class="request section-space" id="request" tabindex="-1" aria-labelledby="request-title">
       <div class="wrap request-grid">
-        <div>
-          <h2 class="display-title" id="request-title">Запрос<br> на обучение</h2>
-          <p class="request-intro">Выберите направление и скопируйте готовый текст.</p>
+        <div class="request-copy">
+          <h2 id="request-title">Запрос<br> <em>на курс</em></h2>
+          <p>Выберите направление, скопируйте готовый текст и отправьте его самостоятельно.</p>
         </div>
         <div class="request-fields">
           <fieldset id="directions">
             <legend>Направление</legend>
             <div class="choices">
-              <label><input type="radio" name="direction" value="brows"> Брови</label>
               <label><input type="radio" name="direction" value="lashes"> Ресницы</label>
+              <label><input type="radio" name="direction" value="brows"> Брови</label>
               <label><input type="radio" name="direction" value="undecided" checked> Пока выбираю</label>
             </div>
           </fieldset>
+          <div class="course-choice" id="course-choice" hidden>
+            <label for="course">Формат курса</label>
+            <select id="course">
+              <option value="">Пока выбираю</option>
+              <option value="START">START</option>
+              <option value="PRO">PRO</option>
+              <option value="EXPERT">EXPERT</option>
+            </select>
+          </div>
           <label class="message-label" for="message">Текст запроса</label>
-          <textarea id="message" rows="4" readonly>Здравствуйте! Хочу узнать об обучении бровям и ресницам. Подскажите, пожалуйста, какие форматы доступны?</textarea>
-          <button class="button" id="copy" type="button">Скопировать запрос <span class="button-arrow" aria-hidden="true">→</span></button>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite" aria-atomic="true"></p>
+          <textarea id="message" rows="6" readonly>Здравствуйте! Интересуюсь обучением бровям и ресницам. Подскажите, пожалуйста, какие программы доступны и когда планируются ближайшие занятия?</textarea>
+          <div class="copy-row">
+            <button class="button button--primary" id="copy" type="button">Скопировать текст <span class="button-icon" aria-hidden="true">→</span></button>
+            <p id="copy-status" role="status"></p>
+          </div>
           <noscript><p>Текст можно выделить и скопировать вручную.</p></noscript>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section-space" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title">Частые <em>вопросы</em></h2>
+        <div class="faq-list">
+          <details name="course-faq" open>
+            <summary>Сколько длится обучение ресницам?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>START длится 2 дня, PRO и EXPERT — по 3 дня.</p>
+          </details>
+          <details name="course-faq">
+            <summary>Что входит в курс START?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Постановка руки, 1,5D, методичка, расходники, модели и сертификат.</p>
+          </details>
+          <details name="course-faq">
+            <summary>Есть ли сопровождение после курса?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>В PRO входит месяц сопровождения. В EXPERT предусмотрены повторная отработка через месяц, персональный разбор и приоритетная поддержка.</p>
+          </details>
+          <details name="course-faq">
+            <summary>Когда стартует курс по бровям?<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Уточняется по запросу.</p>
+          </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="wordmark" href="#top">PoletaevaLash</a>
-      <a class="profile-link" href="https://www.instagram.com/poletaeva_lash/">Рабочий профиль в Instagram <span aria-hidden="true">↗</span></a>
+      <a class="brand" href="#top">PoletaevaLash</a>
+      <a class="profile-link" href="https://www.instagram.com/poletaeva_lash/" target="_blank" rel="noopener noreferrer">Профиль в Instagram <span aria-hidden="true">↗</span></a>
     </div>
   </footer>
 </body>
