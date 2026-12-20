@@ -1,24 +1,27 @@
 'use strict';
 
 const TELEGRAM_BOT_URL = '';
+const TELEGRAM_GROUP_URL = 'https://t.me/poletaeva_lashh';
 const directions = document.querySelector('#directions');
 const telegramLink = document.querySelector('#lesson-telegram');
 const telegramNote = document.querySelector('#telegram-note');
 const telegramUnavailable = document.querySelector('#telegram-unavailable');
 
-function getTelegramLink(payload) {
-  if (!TELEGRAM_BOT_URL.trim()) return null;
-
+function getTelegramUrl(value) {
   let url;
   try {
-    url = new URL(TELEGRAM_BOT_URL);
+    url = new URL(value);
   } catch {
     return null;
   }
 
-  if (url.origin !== 'https://t.me' || url.username || url.password || !/^\/[a-z\d_]+\/?$/i.test(url.pathname)) {
-    return null;
-  }
+  if (url.protocol !== 'https:' || url.origin !== 'https://t.me' || url.username || url.password) return null;
+  return url;
+}
+
+function getTelegramLink(payload) {
+  const url = getTelegramUrl(TELEGRAM_BOT_URL);
+  if (!url || !/^\/[a-z\d_]+\/?$/i.test(url.pathname)) return null;
 
   url.searchParams.set('start', payload);
   return url.href;
@@ -43,6 +46,14 @@ function updateTelegramLink() {
   telegramUnavailable.hidden = Boolean(href);
 }
 
+const telegramGroupUrl = getTelegramUrl(TELEGRAM_GROUP_URL);
+if (telegramGroupUrl && /^\/(?:[a-z\d_]+|(?:\+|joinchat\/)[a-z\d_-]+)\/?$/i.test(telegramGroupUrl.pathname)) {
+  document.querySelectorAll('[data-telegram-group]').forEach((link) => {
+    link.href = telegramGroupUrl.href;
+    link.hidden = false;
+  });
+}
+
 updateTelegramLink();
 directions.addEventListener('change', updateTelegramLink);
 window.addEventListener('pageshow', updateTelegramLink);
@@ -57,28 +68,14 @@ document.querySelectorAll('[data-direction]').forEach((link) => {
   });
 });
 
-document.querySelectorAll('.faq details').forEach((item) => {
+const faqItems = document.querySelectorAll('.faq details');
+if (window.matchMedia('(min-width: 48rem)').matches) {
+  faqItems[0].open = true;
+}
+
+faqItems.forEach((item) => {
   const summary = item.querySelector('summary');
   const syncExpanded = () => summary.setAttribute('aria-expanded', String(item.open));
   syncExpanded();
   item.addEventListener('toggle', syncExpanded);
 });
-
-
-const mobileLesson = document.querySelector('.mobile-lesson');
-
-if (mobileLesson && 'IntersectionObserver' in window) {
-  const visibleSections = new Set();
-  const observer = new IntersectionObserver((entries) => {
-    for (const { target, isIntersecting } of entries) {
-      if (isIntersecting) visibleSections.add(target);
-      else visibleSections.delete(target);
-    }
-
-    mobileLesson.hidden = visibleSections.size > 0;
-  });
-
-  observer.observe(document.querySelector('.hero'));
-  observer.observe(document.querySelector('#request'));
-  document.documentElement.classList.add('has-mobile-lesson');
-}
