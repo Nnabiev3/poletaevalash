@@ -1,31 +1,51 @@
 'use strict';
 
+const TELEGRAM_BOT_URL = '';
 const directions = document.querySelector('#directions');
-const courseChoice = document.querySelector('#course-choice');
-const course = document.querySelector('#course');
-const message = document.querySelector('#message');
-const copy = document.querySelector('#copy');
-const status = document.querySelector('#copy-status');
+const telegramLink = document.querySelector('#lesson-telegram');
+const telegramNote = document.querySelector('#telegram-note');
+const telegramUnavailable = document.querySelector('#telegram-unavailable');
 
-const templates = {
-  brows: 'Здравствуйте! Интересует обучение бровям. Подскажите, пожалуйста, программу курса, формат занятий и ближайшие даты?',
-  lashes: 'Здравствуйте! Интересует обучение наращиванию ресниц. Подскажите, пожалуйста, ближайшие даты и условия участия в форматах START, PRO и EXPERT?',
-  undecided: message.value
-};
+function getTelegramLink(payload) {
+  if (!TELEGRAM_BOT_URL.trim()) return null;
 
-function updateMessage() {
-  const direction = directions.querySelector('input:checked').value;
-  courseChoice.hidden = direction !== 'lashes';
-  message.value = direction === 'lashes' && course.value
-    ? `Здравствуйте! Интересует курс ${course.value} по наращиванию ресниц. Подскажите, пожалуйста, ближайшие даты и условия участия?`
-    : templates[direction];
-  status.textContent = '';
+  let url;
+  try {
+    url = new URL(TELEGRAM_BOT_URL);
+  } catch {
+    return null;
+  }
+
+  if (url.origin !== 'https://t.me' || url.username || url.password || !/^\/[a-z\d_]+\/?$/i.test(url.pathname)) {
+    return null;
+  }
+
+  url.searchParams.set('start', payload);
+  return url.href;
 }
 
-updateMessage();
-directions.addEventListener('change', updateMessage);
-course.addEventListener('change', updateMessage);
-window.addEventListener('pageshow', updateMessage);
+function updateTelegramLink() {
+  const direction = directions.querySelector('input:checked')?.value;
+  const payload = direction === 'lashes' || direction === 'brows' ? direction : 'general';
+  const href = getTelegramLink(payload);
+
+  if (href) {
+    telegramLink.href = href;
+    telegramLink.target = '_blank';
+    telegramLink.rel = 'noopener noreferrer';
+    telegramLink.removeAttribute('aria-disabled');
+  } else {
+    telegramLink.removeAttribute('href');
+    telegramLink.setAttribute('aria-disabled', 'true');
+  }
+
+  telegramNote.hidden = !href;
+  telegramUnavailable.hidden = Boolean(href);
+}
+
+updateTelegramLink();
+directions.addEventListener('change', updateTelegramLink);
+window.addEventListener('pageshow', updateTelegramLink);
 
 document.querySelectorAll('[data-direction]').forEach((link) => {
   link.addEventListener('click', (event) => {
@@ -33,52 +53,8 @@ document.querySelectorAll('[data-direction]').forEach((link) => {
 
     const direction = directions.querySelector(`input[value="${link.dataset.direction}"]`);
     direction.checked = true;
-    if (link.dataset.course) course.value = link.dataset.course;
-    updateMessage();
+    updateTelegramLink();
   });
-});
-
-copy.addEventListener('click', async () => {
-  const text = message.value;
-  status.textContent = '';
-
-  if (navigator.clipboard?.writeText) {
-    try {
-      await navigator.clipboard.writeText(text);
-      if (message.value === text) status.textContent = 'Текст скопирован';
-      return;
-    } catch {
-      // В некоторых браузерах Clipboard API недоступен для file://.
-    }
-  }
-
-  if (message.value !== text) return;
-
-  message.focus();
-  message.select();
-
-  let copied = false;
-  try {
-    copied = document.execCommand('copy');
-  } catch {
-    // Выделение текста остаётся доступным для ручного копирования.
-  }
-
-  if (copied) {
-    copy.focus();
-    status.textContent = 'Текст скопирован';
-  } else {
-    status.textContent = 'Текст выделен. Нажмите Ctrl+C (⌘C на Mac) или выберите «Копировать» в меню.';
-  }
-});
-
-message.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || message.selectionStart === message.selectionEnd) return;
-
-  const end = message.selectionEnd;
-  message.setSelectionRange(end, end);
-  copy.focus();
-  status.textContent = '';
 });
 
 document.querySelectorAll('.faq details').forEach((item) => {
