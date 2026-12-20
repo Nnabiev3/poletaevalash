@@ -434,7 +434,7 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   }
   .site-header .brand { font-size: clamp(1.05rem, 3.2vw, 1.65rem); }
   .header-actions { gap: .25rem; margin-left: auto; justify-content: flex-end; }
-  .footer .social-links { margin-left: auto; justify-content: flex-end; }
+  .site-header .social-links, .footer .social-links { margin-left: auto; justify-content: flex-end; }
   .site-header nav { flex-wrap: nowrap; gap: .5rem; }
   .site-header .nav-course { display: none; }
   .site-header nav a {
@@ -454,7 +454,8 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   .hero-content { padding-block-end: calc(2rem + env(safe-area-inset-bottom, 0px)); }
 
   .intro { padding-block: clamp(1.5rem, 4svh, 2.5rem); }
-  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .intro-copy { grid-row: 1; }
   .intro-copy h2 { font-size: clamp(2.5rem, 9vw, 3rem); margin-bottom: .75rem; }
   .intro-copy p { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; }
   .intro-type {
@@ -467,19 +468,25 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
     font-size: min(28vw, 20svh);
     line-height: .9;
   }
-  .intro-photo { width: 100%; margin-top: 0; }
+  .intro-photo { grid-row: 2; width: 100%; margin: 0; }
   .intro-photo img, .intro-photo::after {
     height: clamp(140px, 26svh, 260px);
     aspect-ratio: auto;
   }
 
+  /* The button is the last visual element; no section-space padding beneath it. */
   .lashes { padding-block: 1.25rem 0; }
+  .lashes-cta { margin-block: 0; }
   .brows { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 1.25rem; }
   .lashes-grid, .brows-grid { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
   .lashes .eyebrow { margin-bottom: .5rem; }
   .lashes h2, .brows h2 { font-size: clamp(2.25rem, 8vw, 3rem); margin-bottom: 0; }
-  .lashes-photo img, .lashes-photo::after, .brows-photo img, .brows-photo::after {
-    height: clamp(140px, 28svh, 300px);
+  .lashes-photo img, .lashes-photo::after {
+    height: clamp(120px, 24svh, 260px);
+    aspect-ratio: auto;
+  }
+  .brows-photo img, .brows-photo::after {
+    height: clamp(160px, 34svh, 320px);
     aspect-ratio: auto;
   }
   .lashes-photo img { object-position: 50% 40%; }
@@ -509,12 +516,12 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
     border: 1px solid var(--line-dark);
     scroll-snap-align: start;
   }
-  .course, .brows-card { padding: .9rem; border-radius: 16px; }
-  .course h3, .brows-card h3 { font: 500 1.65rem/1.1 var(--display); letter-spacing: -.02em; }
-  .course p, .brows-card p { margin-block: .4rem 0; font-size: .9375rem; line-height: 1.5; }
   .course { padding: .7rem .8rem; border-radius: 14px; }
-  .course h3 { font-size: 1.35rem; }
+  .course h3 { font: 500 1.35rem/1.1 var(--display); }
   .course p { font-size: .875rem; line-height: 1.4; margin-block: .3rem 0; }
+  .brows-card { padding: .9rem; border-radius: 16px; }
+  .brows-card h3 { font: 500 1.65rem/1.1 var(--display); letter-spacing: -.02em; }
+  .brows-card p { margin-block: .4rem 0; font-size: .9375rem; line-height: 1.5; }
   .course .button, .brows-card .button { display: none; }
   .lashes-cta, .brows-cta { display: inline-flex; }
 
@@ -549,7 +556,7 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   .faq { padding-block: 2.5rem; }
   .faq summary { min-height: 52px; padding-block: .2rem; font-size: .9375rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
   .faq-list { min-width: 0; }
-  .faq-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+  .faq-label { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (max-width: 25rem) {
   .site-header nav .nav-request { padding-inline: .5rem; }
