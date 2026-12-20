@@ -466,6 +466,7 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
     gap: clamp(.875rem, 2.4svh, 1.4rem);
   }
   .lashes-grid { grid-template-rows: auto minmax(min-content, 1fr) auto auto; }
+  .lashes .lashes-cta { justify-self: start; }
   .lashes .eyebrow { margin-bottom: .5rem; }
   .lashes h2, .brows h2 { margin-bottom: 0; }
   .lashes-photo, .brows-photo { min-block-size: clamp(8.5rem, 23svh, 13rem); }
