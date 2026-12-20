@@ -63,3 +63,22 @@ document.querySelectorAll('.faq details').forEach((item) => {
   syncExpanded();
   item.addEventListener('toggle', syncExpanded);
 });
+
+
+const mobileLesson = document.querySelector('.mobile-lesson');
+
+if (mobileLesson && 'IntersectionObserver' in window) {
+  const visibleSections = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visibleSections.add(target);
+      else visibleSections.delete(target);
+    }
+
+    mobileLesson.hidden = visibleSections.size > 0;
+  });
+
+  observer.observe(document.querySelector('.hero'));
+  observer.observe(document.querySelector('#request'));
+  document.documentElement.classList.add('has-mobile-lesson');
+}
