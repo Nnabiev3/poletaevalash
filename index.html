@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#2E3825">
-  <title>PoletaevaLash — обучение бровям и ресницам</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=mobile-fit">
-  <script src="app.js?v=mobile-screens" defer></script>
+  <title>PoletaevaLash — обучение бровям и наращиванию ресниц</title>
+  <meta name="description" content="Обучение бровям и наращиванию ресниц PoletaevaLash. Сравните START, PRO и EXPERT и уточните программу, сроки и условия.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="PoletaevaLash — обучение бровям и ресницам">
+  <meta property="og:description" content="Курс по бровям и три формата обучения наращиванию ресниц: START, PRO и EXPERT.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css?v=editorial-3-full-hero-courses-application">
+  <script src="app.js?v=editorial-3-application" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -22,7 +24,7 @@
         <nav aria-label="Главная навигация">
           <a class="nav-course" href="#lashes">Ресницы</a>
           <a class="nav-course" href="#brows">Брови</a>
-          <a class="nav-request" href="#request">Первый урок</a>
+          <a class="nav-request" href="#request">Запись</a>
         </nav>
         <div class="social-links">
           <a class="social-link" href="https://www.instagram.com/poletaeva_lash/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
@@ -32,7 +34,7 @@
               <path d="M17.5 6.5h.01"/>
             </svg>
           </a>
-          <a class="social-link" data-telegram-group aria-label="Telegram-группа" target="_blank" rel="noopener noreferrer" hidden>
+          <a class="social-link" href="https://t.me/poletaeva_lashh" aria-label="Telegram-группа" target="_blank" rel="noopener noreferrer">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
               <path d="M21 3 3 10l5.5 2.2L11 19l3.1-3.1 4.4 3.1L21 3Z"/>
               <path d="M8.5 12.2 17 7l-5.8 6.7 2.9 2.2"/>
@@ -46,22 +48,29 @@
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-photo">
-        <img src="assets/hero-editorial.webp" width="1536" height="1024" alt="Крупный план карего глаза и ресниц в тёплом свете" fetchpriority="high">
+        <picture>
+          <source media="(max-width: 47.99rem) and (max-resolution: 2dppx)" srcset="assets/hero-editorial-720.webp">
+          <img src="assets/hero-editorial.webp" width="1536" height="1024" alt="Крупный план карего глаза и ресниц в тёплом свете" fetchpriority="high">
+        </picture>
       </div>
       <div class="wrap hero-content">
         <h1 id="hero-title">Обучение бровям<br> <em>и ресницам</em></h1>
+        <p class="hero-intro">Курс по бровям и три формата обучения наращиванию ресниц.</p>
         <a class="button button--primary" href="#courses">Выбрать курс</a>
       </div>
-      <div class="hero-wordmark" aria-hidden="true">PoletaevaLash</div>
     </section>
 
-    <section class="intro section-space" aria-labelledby="intro-title">
+    <section class="intro section-space" id="courses" tabindex="-1" aria-labelledby="intro-title">
       <div class="wrap intro-grid">
         <span class="intro-type" aria-hidden="true">Взгляд</span>
         <div class="intro-copy">
           <h2 id="intro-title">Два направления <em>обучения</em></h2>
           <p>По наращиванию ресниц доступны три формата: START, PRO и EXPERT. Обучение длится от двух до трёх дней.</p>
           <p>Для обучения бровистов программу, формат и даты можно уточнить по запросу.</p>
+          <nav class="intro-links" aria-label="Направления обучения">
+            <a href="#brows">Курс по бровям</a>
+            <a href="#lashes">Форматы по ресницам</a>
+          </nav>
         </div>
         <figure class="photo intro-photo">
           <img src="assets/intro-editorial.webp" width="1000" height="750" alt="Пинцеты и лента ресниц на каменной поверхности" loading="lazy" decoding="async">
@@ -69,7 +78,7 @@
       </div>
     </section>
 
-    <div id="courses" tabindex="-1">
+    <div class="course-sections">
       <section class="lashes section-space" id="lashes" tabindex="-1" aria-labelledby="lashes-title">
         <div class="wrap lashes-grid">
           <div class="lashes-copy">
@@ -85,7 +94,6 @@
               <div>
                 <div class="course-heading"><h3>START</h3><span>2 дня</span></div>
                 <p>Постановка руки, 1,5D, методичка, расходники, модели и сертификат.</p>
-                <a class="button button--outline" href="#request" data-direction="lashes">Забрать первый урок</a>
               </div>
             </li>
             <li class="course">
@@ -93,7 +101,6 @@
               <div>
                 <div class="course-heading"><h3>PRO</h3><span>3 дня</span></div>
                 <p>Классический и разреженный мокрый эффекты, дополнительные видео, съёмка работ и месяц сопровождения.</p>
-                <a class="button button--outline" href="#request" data-direction="lashes">Забрать первый урок</a>
               </div>
             </li>
             <li class="course">
@@ -101,18 +108,17 @@
               <div>
                 <div class="course-heading"><h3>EXPERT</h3><span>3 дня</span></div>
                 <p>Повторная отработка через месяц, персональный разбор и приоритетная поддержка.</p>
-                <a class="button button--outline" href="#request" data-direction="lashes">Забрать первый урок</a>
               </div>
             </li>
           </ol>
-          <a class="button button--outline lashes-cta" href="#request" data-direction="lashes">Забрать первый урок</a>
+          <a class="button button--outline lashes-cta" href="#request" data-direction="lashes">Оставить заявку</a>
         </div>
       </section>
 
       <section class="brows section-space" id="brows" tabindex="-1" aria-labelledby="brows-title">
         <div class="wrap brows-grid">
           <div class="brows-copy">
-            <h2 id="brows-title"><em class="initial">К</em>урс<br> по бровям</h2>
+            <h2 id="brows-title">Курс <em>по бровям</em></h2>
           </div>
           <figure class="photo brows-photo">
             <img src="assets/brows-editorial.webp" width="1000" height="1250" alt="Крупный план естественных бровей и глаз" loading="lazy" decoding="async">
@@ -120,9 +126,8 @@
           <div class="brows-card">
             <h3>Программа и даты по запросу</h3>
             <p>В запросе можно уточнить длительность, формат занятий и стоимость.</p>
-            <a class="button button--outline" href="#request" data-direction="brows">Забрать первый урок</a>
+            <a class="button button--outline" href="#request" data-direction="brows">Запросить программу</a>
           </div>
-          <a class="button button--outline brows-cta" href="#request" data-direction="brows">Забрать первый урок</a>
         </div>
       </section>
     </div>
@@ -130,12 +135,10 @@
     <section class="request section-space" id="request" tabindex="-1" aria-labelledby="request-title">
       <div class="wrap request-grid">
         <div class="request-copy">
-          <p class="eyebrow">Подарок от PoletaevaLash</p>
-          <h2 id="request-title">Первый урок <em>в подарок</em></h2>
-          <p>Выберите направление и откройте Telegram-бота: в нём вас ждёт первый урок.</p>
+          <h2 id="request-title">Заявка</h2>
         </div>
-        <div class="request-fields">
-          <fieldset id="directions">
+        <form class="request-fields" id="application-form" method="post">
+          <fieldset id="directions" hidden>
             <legend>Направление</legend>
             <div class="choices">
               <label><input type="radio" name="direction" value="lashes"><span>Ресницы</span></label>
@@ -143,9 +146,17 @@
               <label><input type="radio" name="direction" value="general" checked><span>Пока выбираю</span></label>
             </div>
           </fieldset>
-          <a class="button button--primary" id="lesson-telegram" role="link" aria-disabled="true">Забрать первый урок</a>
-          <p class="request-note" id="telegram-note" hidden>Бесплатно. Откроется Telegram</p>
-          <p class="request-note" id="telegram-unavailable">Ссылка на бота скоро появится</p>
+          <label class="message-label" for="message">Текст сообщения</label>
+          <textarea id="message" name="message" rows="4" spellcheck="false" required aria-describedby="message-note">Здравствуйте! Хочу узнать об обучении бровям и ресницам. Подскажите, пожалуйста, какие форматы доступны?</textarea>
+          <p class="request-note" id="message-note">Текст можно изменить перед отправкой.</p>
+          <div class="request-actions">
+            <button type="submit" class="button button--primary" id="send-application" disabled aria-describedby="application-status">Отправить заявку</button>
+          </div>
+          <p class="request-note" id="application-status" role="status" aria-atomic="true">Отправка заявок пока недоступна.</p>
+        </form>
+        <div class="request-lesson" id="lesson-option" hidden>
+          <a class="button button--outline" id="lesson-telegram" target="_blank" rel="noopener noreferrer">Открыть первый урок в Telegram</a>
+          <p class="request-note" id="telegram-note" hidden>Откроется Telegram.</p>
         </div>
       </div>
     </section>
@@ -171,8 +182,8 @@
             <p>Уточняется по запросу.</p>
           </details>
           <details name="course-faq">
-            <summary><span class="faq-label">Как получить первый урок?</span><span class="faq-icon" aria-hidden="true"></span></summary>
-            <p>Выберите направление в блоке «Первый урок в подарок» и нажмите кнопку: откроется Telegram-бот, в нём вы получите урок бесплатно.</p>
+            <summary><span class="faq-label">Как связаться по поводу курса?</span><span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>Выберите направление в блоке «Заявка». Пока отправка с сайта недоступна, связаться с преподавателем можно через Instagram или Telegram по ссылкам в шапке и подвале.</p>
           </details>
         </div>
       </div>
@@ -190,7 +201,7 @@
             <path d="M17.5 6.5h.01"/>
           </svg>
         </a>
-        <a class="social-link" data-telegram-group aria-label="Telegram-группа" target="_blank" rel="noopener noreferrer" hidden>
+        <a class="social-link" href="https://t.me/poletaeva_lashh" aria-label="Telegram-группа" target="_blank" rel="noopener noreferrer">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M21 3 3 10l5.5 2.2L11 19l3.1-3.1 4.4 3.1L21 3Z"/>
             <path d="M8.5 12.2 17 7l-5.8 6.7 2.9 2.2"/>
