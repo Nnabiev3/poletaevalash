@@ -303,9 +303,6 @@ button { font: inherit; }
 .request-copy .eyebrow { margin-top: 0; color: var(--olive-text); }
 .request-copy h2 { max-width: 13ch; }
 .request-copy h2 em { white-space: nowrap; }
-.request-steps { display: grid; gap: .45rem; margin-top: 1.35rem; padding: 0; list-style: none; }
-.request-steps li { display: flex; align-items: baseline; gap: .65rem; }
-.request-steps span { color: var(--olive-text); font-size: .75rem; font-weight: 700; }
 .request-fields {
   min-width: 0;
   padding: clamp(1.1rem, 3vw, 2.4rem);
@@ -436,7 +433,8 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
     padding-inline: .5rem;
   }
   .site-header .brand { font-size: clamp(1.05rem, 3.2vw, 1.65rem); }
-  .header-actions { gap: .25rem; }
+  .header-actions { gap: .25rem; margin-left: auto; justify-content: flex-end; }
+  .footer .social-links { margin-left: auto; justify-content: flex-end; }
   .site-header nav { flex-wrap: nowrap; gap: .5rem; }
   .site-header .nav-course { display: none; }
   .site-header nav a {
@@ -456,7 +454,7 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   .hero-content { padding-block-end: calc(2rem + env(safe-area-inset-bottom, 0px)); }
 
   .intro { padding-block: clamp(1.5rem, 4svh, 2.5rem); }
-  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: clamp(.75rem, 2svh, 1.25rem); }
+  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .intro-copy h2 { font-size: clamp(2.5rem, 9vw, 3rem); margin-bottom: .75rem; }
   .intro-copy p { margin-top: .75rem; font-size: .9375rem; line-height: 1.5; }
   .intro-type {
@@ -464,18 +462,19 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
     inset: auto;
     grid-row: 3;
     justify-self: center;
-    margin-top: -1.25rem;
+    margin-top: -.5rem;
     color: var(--olive-text);
-    font-size: min(33vw, 25svh);
+    font-size: min(28vw, 20svh);
     line-height: .9;
   }
-  .intro-photo { width: 90%; margin-top: 0; }
+  .intro-photo { width: 100%; margin-top: 0; }
   .intro-photo img, .intro-photo::after {
-    height: clamp(140px, 28svh, 300px);
+    height: clamp(140px, 26svh, 260px);
     aspect-ratio: auto;
   }
 
-  .lashes, .brows { padding-block: 1.75rem; }
+  .lashes { padding-block: 1.25rem 0; }
+  .brows { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 1.25rem; }
   .lashes-grid, .brows-grid { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
   .lashes .eyebrow { margin-bottom: .5rem; }
   .lashes h2, .brows h2 { font-size: clamp(2.25rem, 8vw, 3rem); margin-bottom: 0; }
@@ -490,6 +489,7 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
 
   .course-list {
     display: flex;
+    align-items: flex-start;
     gap: .625rem;
     margin-inline-end: calc(var(--gutter) * -1);
     padding-inline-end: var(--gutter);
@@ -512,6 +512,9 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   .course, .brows-card { padding: .9rem; border-radius: 16px; }
   .course h3, .brows-card h3 { font: 500 1.65rem/1.1 var(--display); letter-spacing: -.02em; }
   .course p, .brows-card p { margin-block: .4rem 0; font-size: .9375rem; line-height: 1.5; }
+  .course { padding: .7rem .8rem; border-radius: 14px; }
+  .course h3 { font-size: 1.35rem; }
+  .course p { font-size: .875rem; line-height: 1.4; margin-block: .3rem 0; }
   .course .button, .brows-card .button { display: none; }
   .lashes-cta, .brows-cta { display: inline-flex; }
 
@@ -520,12 +523,6 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   .request-copy .eyebrow { margin-bottom: .5rem; }
   .request-copy h2 { font-size: clamp(2.5rem, 9vw, 3rem); }
   .request-copy h2 + p { margin-top: .625rem; font-size: .9375rem; line-height: 1.5; }
-  .request-steps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .625rem;
-    margin-top: .875rem;
-  }
-  .request-steps li { display: grid; align-content: start; gap: .2rem; font-size: .8125rem; line-height: 1.4; }
   .request-fields { padding: 1rem; }
   .request-fields fieldset { margin-bottom: .75rem; }
   .request-fields legend {
@@ -547,13 +544,12 @@ details[open] .faq-icon::after { transform: translate(-50%, -50%); }
   }
   .request-note { margin-top: .5rem; }
 
-  .eyebrow, .request-steps span, .request-note { font-size: .8125rem; }
+  .eyebrow, .request-note { font-size: .8125rem; }
   .lashes .button, .brows .button, .request .button { width: 100%; }
   .faq { padding-block: 2.5rem; }
-  .faq summary { min-height: 52px; padding-block: .2rem; }
-}
-@media (max-width: 47.99rem) and (max-height: 700px) {
-  .lashes, .brows { padding-block: 1.5rem; }
+  .faq summary { min-height: 52px; padding-block: .2rem; font-size: .9375rem; font-weight: 600; line-height: 1.3; white-space: nowrap; }
+  .faq-list { min-width: 0; }
+  .faq-label { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
 }
 @media (max-width: 25rem) {
   .site-header nav .nav-request { padding-inline: .5rem; }
