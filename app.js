@@ -85,6 +85,23 @@ function onSwipe(element, callback) {
 
 const strip = document.querySelector('.gallery');
 const photos = [...strip.querySelectorAll('a')];
+const galleryScroll = document.querySelector('.gallery-scroll');
+const gallerySlider = galleryScroll.querySelector('input');
+const galleryMax = () => Math.max(0, strip.scrollWidth - strip.clientWidth);
+function syncGallerySlider() {
+  const max = galleryMax();
+  galleryScroll.hidden = max < 2;
+  const progress = max ? Math.max(0, Math.min(1, strip.scrollLeft / max)) : 0;
+  gallerySlider.value = Math.round(progress * Number(gallerySlider.max));
+  gallerySlider.setAttribute('aria-valuetext', Math.round(progress * 100) + '% галереи');
+}
+gallerySlider.addEventListener('input', () => {
+  strip.scrollTo({ left: galleryMax() * Number(gallerySlider.value) / Number(gallerySlider.max), behavior: 'instant' });
+});
+strip.addEventListener('scroll', syncGallerySlider, { passive: true });
+new ResizeObserver(syncGallerySlider).observe(strip);
+syncGallerySlider();
+
 const viewer = document.querySelector('#works dialog');
 const preview = viewer.querySelector('img');
 let selectedPhoto = 0;

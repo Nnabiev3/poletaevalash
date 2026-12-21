@@ -16,8 +16,8 @@
   <meta property="og:image:height" content="630">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="styles.css?v=compact-mobile-menu-22">
-  <script src="app.js?v=compact-mobile-menu-22" defer></script>
+  <link rel="stylesheet" href="styles.css?v=desktop-works-muted-22">
+  <script src="app.js?v=desktop-works-scroll-22" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">К содержанию</a>
@@ -198,7 +198,7 @@
       <div class="wrap section-top">
         <h2 id="works-title">Мои <em>работы</em></h2>
       </div>
-      <div class="gallery" tabindex="0" aria-label="Фотографии работ" role="group">
+      <div id="works-strip" class="gallery" tabindex="0" aria-label="Фотографии работ" role="group">
         <a href="assets/lash-3323.webp"><img src="assets/lash-3323.webp" width="1080" height="1440" loading="lazy" alt="Веер длинных ресниц крупным планом"></a>
         <a href="assets/lash-3321.webp"><img src="assets/lash-3321.webp" width="1080" height="1422" loading="lazy" alt="Ресницы на открытых глазах, портрет клиентки"></a>
         <a href="assets/lash-3886.webp"><img src="assets/lash-3886.webp" width="1080" height="1440" loading="lazy" alt="Ресницы и их отражение в зеркале мастера"></a>
@@ -217,6 +217,9 @@
         <a href="assets/lash-3328.webp"><img src="assets/lash-3328.webp" width="1080" height="1919" loading="lazy" alt="Три ракурса объёмных ресниц"></a>
         <a href="assets/lash-d.webp"><img src="assets/lash-d.webp" width="640" height="1138" loading="lazy" alt="Сочетание изгибов D и C"></a>
         <a href="assets/lash-3327.webp"><img src="assets/lash-3327.webp" width="1080" height="1919" loading="lazy" alt="Два ракурса естественного эффекта"></a>
+      </div>
+      <div class="wrap gallery-scroll" hidden>
+        <input type="range" min="0" max="1000" step="1" value="0" aria-label="Прокрутить фотографии работ" aria-controls="works-strip">
       </div>
       <div class="wrap gallery-bottom">
         <a class="text-link" href="https://www.instagram.com/poletaeva_lash/" target="_blank" rel="noopener noreferrer">@poletaeva_lash</a>

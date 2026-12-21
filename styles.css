@@ -640,3 +640,41 @@ html:not(.course-ui) #courses .program[hidden]:target { display: block !importan
   .work-review + .work-review { padding-top: .45rem; }
   .work-review-photo { padding: .21rem .21rem .4rem; }
 }
+
+/* Mouse control for the portfolio. Touch layouts keep their current swipe. */
+.gallery-scroll { display: none; }
+@media (min-width: 48rem) and (hover: hover) and (pointer: fine) {
+  #works:has(.gallery-scroll:not([hidden])) .gallery { margin-bottom: .35rem; scroll-snap-type: none; }
+  .gallery-scroll { display: block; --scrollbar-size: .375rem; --scrollbar-track: #514344; --scrollbar-thumb: #a48f8c; }
+  .gallery-scroll input {
+    appearance: none;
+    display: block;
+    width: 100%;
+    height: 2rem;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .gallery-scroll input::-webkit-slider-runnable-track { height: var(--scrollbar-size); background: var(--scrollbar-track); border-radius: 999px; }
+  .gallery-scroll input::-moz-range-track { height: var(--scrollbar-size); background: var(--scrollbar-track); border-radius: 999px; }
+  .gallery-scroll input::-webkit-slider-thumb {
+    appearance: none;
+    width: clamp(2.75rem, 12vw, 9rem);
+    height: var(--scrollbar-size);
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--scrollbar-thumb);
+    cursor: grab;
+  }
+  .gallery-scroll input::-moz-range-thumb {
+    width: clamp(2.75rem, 12vw, 9rem);
+    height: var(--scrollbar-size);
+    border: 0;
+    border-radius: 999px;
+    background: var(--scrollbar-thumb);
+    cursor: grab;
+  }
+  .gallery-scroll input:active::-webkit-slider-thumb { cursor: grabbing; }
+  .gallery-scroll input:active::-moz-range-thumb { cursor: grabbing; }
+}
