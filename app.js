@@ -1,156 +1,209 @@
 'use strict';
 
-// Configure only a verified bot URL; an empty value never advertises a lesson.
-const TELEGRAM_BOT_URL = '';
+const BOT_LINK = '';
+const CHANNEL_LINK = '';
 
-// Add a same-origin server path only after it can validate and accept applications
-// (POST JSON: direction, message; success: { accepted: true }). Keep all secrets server-side.
-const APPLICATION_ENDPOINT = '';
-
-function getApplicationEndpoint() {
-  if (!APPLICATION_ENDPOINT.startsWith('/') || APPLICATION_ENDPOINT.startsWith('//')) return null;
-  try {
-    const url = new URL(APPLICATION_ENDPOINT, location.origin);
-    return url.origin === location.origin && /^https?:$/.test(url.protocol) ? url : null;
-  } catch {
-    return null;
-  }
+const statusBox = document.querySelector('#status');
+let statusTimer;
+function notify(message) {
+  clearTimeout(statusTimer);
+  statusBox.textContent = message;
+  statusTimer = setTimeout(() => { statusBox.textContent = ''; }, 3200);
 }
 
-function getTelegramUrl(value) {
-  try {
-    const url = new URL(value);
-    return url.origin === 'https://t.me' && !url.username && !url.password ? url : null;
-  } catch {
-    return null;
-  }
-}
-
-function getTelegramLink(payload) {
-  const url = getTelegramUrl(TELEGRAM_BOT_URL);
-  if (!url || !/^\/[a-z\d_]+\/?$/i.test(url.pathname)) return null;
-  url.searchParams.set('start', payload);
-  return url.href;
-}
-
-(() => {
-  const lesson = document.getElementById('lesson-telegram');
-  const note = document.getElementById('telegram-note');
-  const lessonOption = document.getElementById('lesson-option');
-
-  function updateLesson(direction) {
-    const href = getTelegramLink(direction === 'brows' || direction === 'lashes' ? direction : 'general');
-    if (lesson) {
-      lesson.hidden = !href;
-      if (href) {
-        lesson.href = href;
-        lesson.target = '_blank';
-        lesson.rel = 'noopener noreferrer';
-        lesson.removeAttribute('aria-disabled');
-      } else {
-        lesson.removeAttribute('href');
-      }
-    }
-    if (note) note.hidden = !href;
-    if (lessonOption) lessonOption.hidden = !href;
-  }
-  updateLesson('general');
-  const directions = document.getElementById('directions');
-  const message = document.getElementById('message');
-  const form = document.getElementById('application-form');
-  const submit = document.getElementById('send-application');
-  const status = document.getElementById('application-status');
-  if (!directions || !message || !form || !submit || !status) return;
-  const endpoint = getApplicationEndpoint();
-
-  const radios = [...directions.querySelectorAll('input[type="radio"][name="direction"]')];
-  const templates = new Map([
-    ['brows', 'Здравствуйте! Интересует курс по бровям. Подскажите, пожалуйста, программу, стоимость и ближайшие даты?'],
-    ['lashes', 'Здравствуйте! Интересует обучение наращиванию ресниц. Помогите выбрать между START, PRO и EXPERT. Какие есть даты и сколько стоит обучение?'],
-    ['general', message.defaultValue]
-  ]);
-  const formats = new Set(['START', 'PRO', 'EXPERT']);
-  const drafts = new Map(); // Only in this tab, never sent or persisted.
-  let selection = '';
-  let sending = false;
-
-  function select(direction, requestedFormat) {
-    const radio = radios.find(input => input.value === direction);
-    if (!radio || !templates.has(direction)) return null;
-    const format = direction === 'lashes' && formats.has(requestedFormat) ? requestedFormat : '';
-    const key = format || direction;
-    if (selection !== key) {
-      if (selection && !message.readOnly) drafts.set(selection, message.value);
-      const template = format
-        ? `Здравствуйте! Хочу узнать о формате ${format} курса по наращиванию ресниц. Подскажите, пожалуйста, стоимость и ближайшие даты?`
-        : templates.get(direction);
-      message.value = drafts.get(key) ?? template;
-      selection = key;
-    }
-    radio.checked = true;
-    updateLesson(direction);
-    if (endpoint && !sending) status.textContent = '';
-    return radio;
-  }
-
-  const initial = radios.find(input => input.checked) || radios.find(input => input.value === 'general');
-  if (initial) select(initial.value);
-  directions.hidden = false;
-  if (endpoint) {
-    submit.disabled = false;
-    status.textContent = '';
-  }
-  directions.addEventListener('change', event => {
-    if (radios.includes(event.target) && event.target.checked) select(event.target.value);
-  });
-  document.querySelectorAll('[data-direction]').forEach(link => {
-    link.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button > 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      const radio = select(link.dataset.direction, link.dataset.format);
-      // Keep native anchor history/scroll. With a keyboard, continue at the destination.
-      if (radio && event.detail === 0) requestAnimationFrame(() => radio.focus({ preventScroll: true }));
-    });
-  });
-  window.addEventListener('pageshow', event => {
-    if (!event.persisted) return;
-    const restored = radios.find(input => input.checked);
-    if (!restored) return;
-    if (restored.value !== (formats.has(selection) ? 'lashes' : selection)) select(restored.value);
-    else updateLesson(restored.value);
-  });
-  message.addEventListener('input', () => {
-    if (endpoint && !sending) status.textContent = '';
-  });
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (!endpoint || sending) return;
-
-    const direction = radios.find(input => input.checked)?.value;
-    const text = message.value.trim();
-    if (!templates.has(direction) || !text) {
-      status.textContent = 'Выберите направление и заполните текст заявки.';
-      if (!text) message.focus();
-      return;
-    }
-
-    sending = true;
-    submit.disabled = true;
-    status.textContent = 'Отправляем заявку…';
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        credentials: 'same-origin',
-        redirect: 'error',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ direction, message: text })
+function connectTelegram(selector, value, message) {
+  const url = /^https:\/\/t\.me\//.test(value) ? new URL(value) : null;
+  const valid = url && url.origin === 'https://t.me' && !url.username && !url.password && url.pathname.length > 1;
+  for (const link of document.querySelectorAll(selector)) {
+    if (valid) {
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    } else {
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        notify(message);
       });
-      if (!response.ok || (await response.json()).accepted !== true) throw new Error('Not accepted');
-      status.textContent = 'Заявка отправлена.';
-    } catch {
-      status.textContent = 'Не удалось отправить заявку. Попробуйте ещё раз.';
-    } finally {
-      sending = false;
-      submit.disabled = false;
     }
+  }
+}
+
+connectTelegram('[data-bot]', BOT_LINK, 'Бот для записи пока не подключён.');
+connectTelegram('[data-channel]', CHANNEL_LINK, 'Ссылка на канал пока недоступна.');
+
+const menuButton = document.querySelector('.menu-toggle');
+const menu = document.querySelector('#menu');
+const mobileMenu = matchMedia('(max-width: 56rem)');
+
+function toggleMenu(open) {
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Закрыть меню' : 'Меню');
+  menu.classList.toggle('open', open);
+  if (open) menu.querySelector('a').focus({ preventScroll: true });
+}
+
+menuButton.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+menu.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || !menu.classList.contains('open') || event.button !== 0 ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  toggleMenu(false);
+  const target = document.getElementById(link.hash.slice(1));
+  if (target) {
+    target.tabIndex = -1;
+    requestAnimationFrame(() => target.focus({ preventScroll: true }));
+  }
+});
+document.addEventListener('click', event => {
+  if (menu.classList.contains('open') && !menuButton.contains(event.target) && !menu.contains(event.target)) {
+    const focusWasInside = menu.contains(document.activeElement);
+    toggleMenu(false);
+    if (focusWasInside) menuButton.focus({ preventScroll: true });
+  }
+});
+document.addEventListener('focusin', event => {
+  if (menu.classList.contains('open') && !menu.contains(event.target) && !menuButton.contains(event.target)) toggleMenu(false);
+});
+mobileMenu.addEventListener('change', event => {
+  if (!event.matches) toggleMenu(false);
+});
+
+function onSwipe(element, callback) {
+  let start;
+  element.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  element.addEventListener('touchend', event => {
+    if (!start) return;
+    const touch = event.changedTouches[0];
+    const x = start.clientX - touch.clientX;
+    const y = start.clientY - touch.clientY;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) callback(Math.sign(x));
+    start = null;
   });
-})();
+}
+
+const strip = document.querySelector('.gallery');
+const photos = [...strip.querySelectorAll('a')];
+const viewer = document.querySelector('#works dialog');
+const preview = viewer.querySelector('img');
+let selectedPhoto = 0;
+
+function progress(index) {
+  return String(index + 1).padStart(2, '0') + ' / ' + photos.length;
+}
+
+
+function showPhoto(index) {
+  selectedPhoto = (index + photos.length) % photos.length;
+  const link = photos[selectedPhoto];
+  preview.src = link.href;
+  preview.alt = link.querySelector('img').alt;
+  viewer.querySelector('span').textContent = progress(selectedPhoto);
+}
+photos.forEach((link, index) => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
+    event.preventDefault();
+    showPhoto(index);
+    viewer.showModal();
+  });
+});
+viewer.querySelector('.prev').addEventListener('click', () => showPhoto(selectedPhoto - 1));
+viewer.querySelector('.next').addEventListener('click', () => showPhoto(selectedPhoto + 1));
+viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') showPhoto(selectedPhoto - 1);
+  if (event.key === 'ArrowRight') showPhoto(selectedPhoto + 1);
+});
+onSwipe(preview, step => showPhoto(selectedPhoto + step));
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    toggleMenu(false);
+    menuButton.focus();
+  }
+});
+
+const courses = document.querySelector('#courses');
+const overview = courses.querySelector('.overview');
+const back = courses.querySelector('.back');
+const courseLinks = [...courses.querySelectorAll('.course-detail')];
+let selected = null;
+document.documentElement.classList.add('course-ui');
+
+function syncProgram({ focus = false } = {}) {
+  const previous = selected;
+  selected = courseLinks.find(link => link.getAttribute('href') === location.hash) ?? null;
+  overview.hidden = !!selected;
+  back.hidden = !selected;
+  for (const link of courseLinks) {
+    document.getElementById(link.hash.slice(1)).hidden = link !== selected;
+  }
+  if (focus && (selected || previous)) {
+    (selected ? back : previous).focus({ preventScroll: true });
+    if (selected || location.hash === '#courses') {
+      courses.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }
+}
+
+for (const link of courseLinks) {
+  link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    event.preventDefault();
+    // Give the browser Back button a predictable overview destination.
+    if (location.hash !== '#courses') history.replaceState(history.state, '', '#courses');
+    history.pushState({ courseFromOverview: true }, '', link.hash);
+    syncProgram({ focus: true });
+  });
+}
+back.addEventListener('click', event => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (history.state?.courseFromOverview) {
+    history.back();
+  } else {
+    history.replaceState(null, '', '#courses');
+    syncProgram({ focus: true });
+  }
+});
+addEventListener('popstate', () => syncProgram({ focus: true }));
+addEventListener('hashchange', () => syncProgram({ focus: true }));
+syncProgram();
+if (selected) courses.scrollIntoView({ block: 'start', behavior: 'instant' });
+
+const reviewTabs = document.querySelector('.review-tabs');
+const reviewButtons = [...reviewTabs.querySelectorAll('button')];
+function selectReviewTab(index, moveFocus = false) {
+  reviewButtons.forEach((button, i) => {
+    const active = i === index;
+    button.setAttribute('aria-selected', String(active));
+    button.tabIndex = active ? 0 : -1;
+    document.getElementById(button.dataset.reviewTab).hidden = !active;
+  });
+  if (moveFocus) reviewButtons[index].focus();
+}
+
+reviewTabs.setAttribute('role', 'tablist');
+reviewTabs.setAttribute('aria-label', 'Виды отзывов');
+reviewButtons.forEach((button, index) => {
+  const panel = document.getElementById(button.dataset.reviewTab);
+  button.setAttribute('role', 'tab');
+  button.setAttribute('aria-controls', panel.id);
+  panel.setAttribute('role', 'tabpanel');
+  panel.setAttribute('aria-labelledby', button.id);
+  panel.tabIndex = 0;
+  button.addEventListener('click', () => selectReviewTab(index));
+  button.addEventListener('keydown', event => {
+    const target = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    selectReviewTab(target, true);
+  });
+});
+selectReviewTab(0);
+reviewTabs.hidden = false;
